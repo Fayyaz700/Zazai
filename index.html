@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080814">
+<title>Zazai — Watch • Create • Share</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080814;color:#fff;font-family:Arial,sans-serif}
+header{position:sticky;top:0;background:#101020ee;backdrop-filter:blur(10px);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292943;z-index:2}
+.brand{font-size:25px;font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,#18e6ff,#ff28b9);color:transparent;background-clip:text}
+.tag{font-size:11px;color:#aaa}nav{display:flex;gap:8px;padding:12px;justify-content:center}
+button{border:0;border-radius:20px;padding:10px 15px;background:#25253c;color:#fff;font-weight:bold;cursor:pointer}
+button.active,.primary{background:linear-gradient(100deg,#05cde9,#e51aa7);color:#080814}
+main{max-width:520px;margin:auto;padding:10px 14px 90px}
+.card{background:#141426;border:1px solid #292943;border-radius:18px;overflow:hidden;margin:12px 0}
+.video{height:390px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(circle at 25% 20%,#28416d,#17152f 48%,#080814)}
+.video strong{font-size:25px;display:block;margin-bottom:10px}.video small{color:#c9c9d9}
+video{width:100%;height:390px;object-fit:cover;background:#000}
+.meta{padding:14px}.creator{font-weight:bold}.desc{color:#ddd;margin:8px 0 12px}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{padding:9px 13px}
+input,textarea{width:100%;background:#202038;color:white;border:1px solid #41415d;border-radius:12px;padding:12px;margin:7px 0}
+.panel{background:#141426;border:1px solid #292943;border-radius:18px;padding:16px;margin:14px 0}
+.hidden{display:none}.muted{color:#aaa;font-size:13px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#101020;border-top:1px solid #292943;display:flex;justify-content:center;gap:10px;padding:10px}
+.bottom button{border-radius:12px;min-width:70px}.file{display:block;padding:12px;background:#25253c;border-radius:12px;margin:10px 0}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Zazai"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></head>
+<body>
+<header><div><div class="brand">Zazai ▶</div><div class="tag">WATCH • CREATE • SHARE</div></div><div class="muted">پہلا نمونہ</div></header>
+<nav><button class="active" onclick="showTab('feed',this)">For You</button><button onclick="showTab('following',this)">Following</button></nav>
+<main>
+<section id="feed">
+<div class="card"><div class="video"><div><strong>Welcome to Zazai</strong><small>آپ کی ویڈیو کمیونٹی — ویڈیوز یہاں نظر آئیں گی</small></div></div><div class="meta"><div class="creator">@zazai_official</div><div class="desc">Zazai پر خوش آمدید! اپنی تخلیقی ویڈیوز شیئر کریں۔</div><div class="actions"><button onclick="like(this)">♡ Like 0</button><button onclick="comment()">💬 Comment</button><button onclick="sharePage()">↗ Share</button></div><div id="comments" class="muted"></div></div></div>
+</section>
+<section id="following" class="hidden"><div class="panel"><h2>Following</h2><p class="muted">جب آپ لوگوں کو follow کریں گے تو ان کی ویڈیوز یہاں دکھائی دیں گی۔</p></div></section>
+<section id="upload" class="hidden"><div class="panel"><h2>ویڈیو اپ لوڈ کریں</h2><input id="caption" placeholder="ویڈیو کے بارے میں لکھیں"><label class="file">ویڈیو منتخب کریں <input id="file" type="file" accept="video/*"></label><button class="primary" onclick="postVideo()">Preview video</button><div id="preview"></div><p class="muted">یہ صرف اس ڈیمو میں آپ کے فون پر preview بناتا ہے؛ ابھی سرور پر اپ لوڈ نہیں ہوتا۔</p></div></section>
+<section id="profile" class="hidden"><div class="panel"><h2>Zazai Profile</h2><p>👤 @yourname</p><p class="muted">0 followers　 •　0 following</p><p class="muted">آپ کی پروفائل اور ویڈیوز یہاں ہوں گی۔</p></div></section>
+</main>
+<div class="bottom"><button onclick="showTab('feed')">⌂ Home</button><button class="primary" onclick="showTab('upload')">＋ Upload</button><button onclick="showTab('profile')">◉ Profile</button></div>
+<script>
+function showTab(id,btn){['feed','following','upload','profile'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active')}
+function like(b){let n=+(b.dataset.n||0)+1;b.dataset.n=n;b.textContent='♥ Like '+n}
+function comment(){let t=prompt('اپنا comment لکھیں');if(t)document.getElementById('comments').textContent='آپ کا comment: '+t}
+function sharePage(){if(navigator.share)navigator.share({title:'Zazai',text:'Zazai ویڈیو ایپ دیکھیں'});else alert('Zazai — Watch • Create • Share')}
+function postVideo(){let f=document.getElementById('file').files[0],p=document.getElementById('preview');if(!f){p.textContent='پہلے ویڈیو منتخب کریں۔';return}let url=URL.createObjectURL(f);p.innerHTML='';let v=document.createElement('video');v.controls=true;v.src=url;p.appendChild(v);let d=document.createElement('p');d.textContent=document.getElementById('caption').value;p.appendChild(d)}
+</script>
+</body></html>

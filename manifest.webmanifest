@@ -1,0 +1,21 @@
+{
+  "name": "Zazai - Watch Create Share",
+  "short_name": "Zazai",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080814",
+  "theme_color": "#080814",
+  "description": "Zazai short video app prototype",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
